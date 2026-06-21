@@ -1,0 +1,79 @@
+{
+  "schema_version": "2.0",
+  "document_type_key": "insurance_claim",
+  "display_name": "Insurance Claim",
+  "description": "Health, life, vehicle, or property insurance claim",
+  "authority": {
+    "name": "Your Insurance Company / TPA (Third Party Administrator)",
+    "website": "Refer to your policy document for the official portal",
+    "api_endpoint": null
+  },
+  "required_documents": {
+    "mandatory": [
+      {
+        "doc_type": "insurance_policy_document",
+        "label": "Insurance Policy Document",
+        "verification": "ocr_extract",
+        "cross_check": "insurer_database"
+      },
+      {
+        "doc_type": "identity_proof",
+        "label": "Identity Proof (Aadhaar / PAN / Passport)",
+        "verification": "digilocker_fetch",
+        "cross_check": "uidai_aadhaar_link"
+      },
+      {
+        "doc_type": "address_proof",
+        "label": "Address Proof",
+        "verification": "ocr_extract",
+        "cross_check": "none"
+      },
+      {
+        "doc_type": "claim_form_duly_filled",
+        "label": "Claim Form (Duly Filled & Signed)",
+        "verification": "ocr_extract",
+        "cross_check": "none"
+      }
+    ],
+    "conditional": [
+      {
+        "doc_type": "hospital_bills_and_receipts",
+        "label": "Hospital Bills & Payment Receipts",
+        "condition": "health_insurance_claim",
+        "source": "hospital"
+      },
+      {
+        "doc_type": "doctor_prescription_or_certificate",
+        "label": "Doctor's Prescription / Certificate",
+        "condition": "health_insurance_claim",
+        "source": "doctor"
+      },
+      {
+        "doc_type": "discharge_summary",
+        "label": "Hospital Discharge Summary",
+        "condition": "health_insurance_claim",
+        "source": "hospital"
+      },
+      {
+        "doc_type": "fir_copy",
+        "label": "FIR Copy",
+        "condition": "accident_or_theft_claim",
+        "source": "police_station"
+      }
+    ]
+  },
+  "processing_time": "7–30 working days depending on claim type",
+  "submission": {
+    "modes": ["online", "offline"],
+    "online": {
+      "portal": "Varies by insurer",
+      "auto_fill_supported": false
+    }
+  },
+  "tips": [
+    "Notify the insurance company within 24–48 hours of the incident",
+    "Keep originals of all bills — submit attested photocopies",
+    "Cashless claims require prior authorization from TPA at network hospitals",
+    "Reimbursement claims: submit within 30 days of discharge"
+  ]
+}

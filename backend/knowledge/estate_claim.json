@@ -1,0 +1,89 @@
+{
+  "schema_version": "2.0",
+  "document_type_key": "estate_claim",
+  "display_name": "Estate / Inheritance Claim",
+  "description": "Death benefit, nominee claim, inheritance succession, or unclaimed estate asset recovery across banks, EPF, LIC, and mutual funds",
+  "authority": {
+    "name": "Multiple — Bank / EPFO / LIC / MF Registrar depending on asset",
+    "website": "https://iepf.gov.in (unclaimed dividends), https://licindia.in (LIC), https://epfindia.gov.in (EPF)",
+    "api_endpoint": null
+  },
+  "required_documents": {
+    "mandatory": [
+      {
+        "doc_type": "death_certificate",
+        "label": "Death Certificate (Registered)",
+        "verification": "offline_municipal",
+        "cross_check": "civil_registration"
+      },
+      {
+        "doc_type": "nominee_identity_proof",
+        "label": "Nominee / Legal Heir Identity Proof (Aadhaar / PAN)",
+        "verification": "digilocker_fetch",
+        "cross_check": "uidai_aadhaar_link"
+      },
+      {
+        "doc_type": "relationship_proof",
+        "label": "Relationship Proof (Birth Certificate / Marriage Certificate)",
+        "verification": "ocr_extract",
+        "cross_check": "civil_registration"
+      },
+      {
+        "doc_type": "bank_account_nominee",
+        "label": "Nominee's Bank Account Details (Passbook / Cancelled Cheque)",
+        "verification": "ocr_extract",
+        "cross_check": "npci_bank_verify"
+      },
+      {
+        "doc_type": "original_policy_or_passbook",
+        "label": "Original Policy / Passbook / Account Statement of Deceased",
+        "verification": "ocr_extract",
+        "cross_check": "insurer_or_bank_database"
+      }
+    ],
+    "conditional": [
+      {
+        "doc_type": "succession_certificate",
+        "label": "Succession Certificate (from Court)",
+        "condition": "no_nominee_registered OR amount_above_threshold",
+        "source": "district_court"
+      },
+      {
+        "doc_type": "legal_heir_certificate",
+        "label": "Legal Heir Certificate",
+        "condition": "no_will_or_nominee",
+        "source": "tehsildar_or_court"
+      },
+      {
+        "doc_type": "probate",
+        "label": "Probate of Will",
+        "condition": "will_exists",
+        "source": "high_court"
+      },
+      {
+        "doc_type": "fir_or_postmortem",
+        "label": "FIR / Post-mortem Report",
+        "condition": "accidental_or_unnatural_death",
+        "source": "police_station"
+      }
+    ]
+  },
+  "submission": {
+    "modes": ["offline", "branch_visit", "online_where_available"],
+    "online": {
+      "portal": "https://iepf.gov.in/IEPF/claimWeb.html (IEPF), LIC iPortal, insurer websites",
+      "auto_fill_supported": false
+    }
+  },
+  "processing_time": "30–90 working days (varies by institution and claim complexity)",
+  "tips": [
+    "File a Death Claim nomination update form with the bank/insurer immediately after death",
+    "Check RBI's DEAF (Depositor Education and Awareness Fund) for accounts dormant 10+ years",
+    "EPF death claim: use Form 20 (PF), Form 10D (pension), Form 5IF (EDLI insurance)",
+    "IEPF portal: claim unclaimed dividends and shares for up to 7 years",
+    "LIC death claim: contact branch office, submit Form 3783 with all original documents",
+    "If no nominee: obtain Legal Heir Certificate from Tehsildar or Succession Certificate from court",
+    "For mutual funds: contact AMC registrar (CAMS/KFintech) with claimant's KYC and death certificate",
+    "Keep original documents safe — submit self-attested photocopies unless specifically asked for originals"
+  ]
+}

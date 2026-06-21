@@ -1,0 +1,79 @@
+{
+  "schema_version": "2.0",
+  "document_type_key": "medical_reimbursement",
+  "display_name": "Medical Reimbursement Claim",
+  "description": "Medical expense reimbursement claim from employer or government health scheme",
+  "authority": {
+    "name": "HR Department / CGHS / State Government Health Scheme",
+    "website": "https://cghs.nic.in/",
+    "api_endpoint": null
+  },
+  "required_documents": {
+    "mandatory": [
+      {
+        "doc_type": "doctor_prescription",
+        "label": "Doctor's Prescription (Original)",
+        "verification": "ocr_extract",
+        "cross_check": "none"
+      },
+      {
+        "doc_type": "hospital_bills_and_receipts",
+        "label": "Hospital Bills & Payment Receipts (Original)",
+        "verification": "ocr_extract",
+        "cross_check": "none"
+      },
+      {
+        "doc_type": "identity_proof",
+        "label": "Identity Proof (Aadhaar / PAN)",
+        "verification": "digilocker_fetch",
+        "cross_check": "uidai_aadhaar_link"
+      },
+      {
+        "doc_type": "employee_id_or_service_book",
+        "label": "Employee ID / Service Book",
+        "verification": "ocr_extract",
+        "cross_check": "employer_database"
+      },
+      {
+        "doc_type": "bank_account_details",
+        "label": "Bank Account Details",
+        "verification": "ocr_extract",
+        "cross_check": "npci_bank_verify"
+      }
+    ],
+    "conditional": [
+      {
+        "doc_type": "discharge_summary",
+        "label": "Hospital Discharge Summary",
+        "condition": "inpatient_treatment",
+        "source": "hospital"
+      },
+      {
+        "doc_type": "medical_certificate",
+        "label": "Medical Certificate from Treating Doctor",
+        "condition": "leave_of_absence_claimed",
+        "source": "doctor"
+      },
+      {
+        "doc_type": "referral_letter",
+        "label": "Referral Letter",
+        "condition": "referred_by_another_doctor",
+        "source": "doctor"
+      }
+    ]
+  },
+  "processing_time": "15–45 working days",
+  "submission": {
+    "modes": ["offline", "online"],
+    "online": {
+      "portal": "https://cghs.nic.in/ (For CGHS)",
+      "auto_fill_supported": false
+    }
+  },
+  "tips": [
+    "Submit within 3 months of treatment completion",
+    "Keep all original bills — photocopies are not accepted for most claims",
+    "Get pre-authorization for planned surgeries wherever applicable",
+    "CGHS beneficiaries must use empanelled hospitals for cashless treatment"
+  ]
+}

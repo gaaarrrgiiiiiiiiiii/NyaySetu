@@ -1,0 +1,61 @@
+{
+  "schema_version": "2.0",
+  "document_type_key": "epf_claim",
+  "display_name": "EPF / PF Claim",
+  "description": "Employees' Provident Fund withdrawal, transfer, or death claim",
+  "authority": {
+    "name": "Employees' Provident Fund Organisation (EPFO)",
+    "website": "https://unifiedportal-mem.epfindia.gov.in/",
+    "api_endpoint": "https://api.epfindia.gov.in/v1/"
+  },
+  "required_documents": {
+    "mandatory": [
+      {
+        "doc_type": "aadhaar_card",
+        "label": "Aadhaar Card",
+        "verification": "digilocker_fetch",
+        "cross_check": "uidai_aadhaar_link"
+      },
+      {
+        "doc_type": "pan_card",
+        "label": "PAN Card",
+        "verification": "nsdl_verify",
+        "cross_check": "income_tax_link"
+      },
+      {
+        "doc_type": "bank_passbook_or_cancelled_cheque",
+        "label": "Bank Passbook / Cancelled Cheque",
+        "verification": "ocr_extract",
+        "cross_check": "npci_bank_verify"
+      },
+      {
+        "doc_type": "uan_number",
+        "label": "UAN Card / Number",
+        "verification": "epfo_verify",
+        "cross_check": "epfo_database"
+      }
+    ],
+    "conditional": [
+      {
+        "doc_type": "date_of_exit",
+        "label": "Date of Exit Certificate",
+        "condition": "employment_status == 'left'",
+        "source": "employer"
+      }
+    ]
+  },
+  "submission": {
+    "modes": ["online", "csc", "employer"],
+    "online": {
+      "portal": "https://unifiedportal-mem.epfindia.gov.in/memberinterface/",
+      "auto_fill_supported": true
+    }
+  },
+  "processing_time": "15–20 working days",
+  "tips": [
+    "Ensure UAN is activated and linked with Aadhaar before filing",
+    "Bank account must be seeded with your UAN record",
+    "Claim can also be filed through your employer if portal access is unavailable",
+    "Use Form 19 for final settlement, Form 10C for pension withdrawal, Form 31 for advance"
+  ]
+}

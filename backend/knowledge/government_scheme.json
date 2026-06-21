@@ -1,0 +1,79 @@
+{
+  "schema_version": "2.0",
+  "document_type_key": "government_scheme",
+  "display_name": "Government Scheme Application",
+  "description": "Central or state government welfare scheme, subsidy, or benefit application",
+  "authority": {
+    "name": "Relevant Government Department / District Collectorate / CSC",
+    "website": "https://www.myscheme.gov.in/",
+    "api_endpoint": null
+  },
+  "required_documents": {
+    "mandatory": [
+      {
+        "doc_type": "aadhaar_card",
+        "label": "Aadhaar Card",
+        "verification": "digilocker_fetch",
+        "cross_check": "uidai_aadhaar_link"
+      },
+      {
+        "doc_type": "address_proof",
+        "label": "Address Proof (Aadhaar / Voter ID / Utility Bill)",
+        "verification": "digilocker_fetch",
+        "cross_check": "none"
+      },
+      {
+        "doc_type": "bank_account_details",
+        "label": "Bank Account Details (passbook or cancelled cheque)",
+        "verification": "ocr_extract",
+        "cross_check": "npci_bank_verify"
+      },
+      {
+        "doc_type": "passport_photo",
+        "label": "Recent Passport-size Photograph",
+        "verification": "image_analysis",
+        "cross_check": "none"
+      },
+      {
+        "doc_type": "self_declaration_form",
+        "label": "Self-Declaration / Affidavit Form",
+        "verification": "ocr_extract",
+        "cross_check": "none"
+      }
+    ],
+    "conditional": [
+      {
+        "doc_type": "income_proof",
+        "label": "Income Proof / Certificate",
+        "condition": "income_based_scheme",
+        "source": "revenue_officer"
+      },
+      {
+        "doc_type": "ration_card",
+        "label": "Ration Card",
+        "condition": "bpl_scheme",
+        "source": "food_department"
+      },
+      {
+        "doc_type": "caste_certificate",
+        "label": "Caste Certificate",
+        "condition": "reserved_category_scheme",
+        "source": "revenue_officer"
+      }
+    ]
+  },
+  "processing_time": "30–60 days depending on scheme",
+  "submission": {
+    "modes": ["online", "csc"],
+    "online": {
+      "portal": "https://www.myscheme.gov.in/",
+      "auto_fill_supported": false
+    }
+  },
+  "tips": [
+    "Visit neareast CSC (Common Service Centre) for assisted application",
+    "Check scheme eligibility criteria before applying",
+    "Aadhaar must be linked with bank account for Direct Benefit Transfer (DBT)",
+    "Many schemes require annual renewal"
+  ]
+}

@@ -1,0 +1,291 @@
+NYAYASETU
+The AI Tribunal for Government Documents
+Justice. Delivered. Digitally.
+———  ⚖  ———
+Bharat Academix CodeQuest 2026
+Round 1 | Idea Submission
+[Team Name]  |  [Team Members]
+Table of Contents
+Right-click and select "Update Field" to refresh page numbers after editing
+1. Problem Statement
+3
+2. Proposed Solution
+5
+The Multi-Agent AI Tribunal
+5
+How It Works
+6
+3. Technology Stack
+8
+4. Expected Impact
+10
+5. Project Roadmap
+12
+6. Why We Will Win
+14
+7. Team Capabilities
+16
+8. The Pitch
+17
+9. UI Mockups & Architecture
+18
+1. Problem Statement
+The Crisis of Government Document Rejections in India
+Every year, over 3 crore Indians have their government claims, applications, and petitions rejected — not because they are ineligible, but because of avoidable document errors they did not even know existed.
+THE HUMAN COST:
+A daily wage worker spends ₹500-2000 and 2-3 days traveling to government offices, only to be told "form rejected, come back". A senior citizen waits 6+ months for pension approval because of one missing document. A farmer misses the PM-Kisan deadline because his land records do not match the application format.
+Key Pain Points
+EPF withdrawals rejected due to mismatched UAN, missing cancelled cheques, or incorrect bank IFSC codes
+PAN corrections bounced because of name mismatches between Aadhaar and PAN databases
+Passport renewals delayed for months over missing employer clearance certificates
+Ration card updates failed because income certificates did not match state-specific formats
+“The government tells you what went wrong AFTER rejection. We believe citizens deserve to know BEFORE.”
+2. Proposed Solution
+NyayaSetu (Sanskrit: Nyaya = Justice, Setu = Bridge) is India's first AI-powered Tribunal that reviews government documents before submission — ensuring citizens never face rejection again.
+The Multi-Agent AI Tribunal
+Instead of a single AI analyzing documents, NyayaSetu deploys three specialized AI agents that debate, cross-verify, and deliver a binding verdict with confidence scores:
+Agent
+Role
+Function
+Citizen Advocate
+Argues FOR approval
+Finds every reason your document SHOULD pass
+Bureaucracy Auditor
+Argues FOR rejection
+Finds every reason your document WILL be rejected
+Settlement Judge
+Delivers final verdict
+Synthesizes both arguments, cites rules, gives confidence score
+How It Works: The 60-Second Journey
+Step 1: Upload
+User uploads a photo of their government form. AI scans and extracts all fields using Gemini Vision OCR, handling handwritten, blurry, and low-quality documents.
+Step 2: The Tribunal
+The three AI agents engage in an adversarial debate:
+Citizen Advocate: "UAN valid, bank details match RBI records."
+Bureaucracy Auditor: "OBJECTION! Missing cancelled cheque. EPFO Rule 4.2."
+Settlement Judge: "REJECTED as-is. But DigiLocker fetch resolves Objection 1."
+Step 3: Auto-Remediation
+One-click DigiLocker fetch retrieves missing documents. The form regenerates with all corrections applied automatically.
+Step 4: Verdict
+"APPROVED. 98.7% confidence. 7-day processing." The citizen downloads a perfect form with a QR code to the nearest Common Service Centre (CSC).
+Key Differentiators
+Feature
+Existing Solutions
+NyayaSetu
+Approach
+Single AI analysis
+Multi-agent adversarial debate
+Output
+"Here are errors"
+Binding verdict + confidence score
+Fixes
+Manual user action
+One-click DigiLocker auto-remediation
+Verification
+None
+Cross-check government databases
+Visual Experience
+Basic dashboard
+Cinematic courtroom UI
+3. Technology Stack
+Backend Architecture
+Component
+Technology
+Purpose
+API Framework
+FastAPI
+High-performance Python backend
+AI Engine
+Google Gemini 1.5 Pro
+Multi-agent debate orchestration, OCR, reasoning
+Document Processing
+PyPDF2 + ReportLab
+PDF extraction and auto-form-filling
+Database
+PostgreSQL
+Case records, verdict history, user profiles
+Cache
+Redis
+Session management, agent response caching
+Frontend Stack
+Component
+Technology
+Purpose
+Framework
+React 18 + TypeScript
+Type-safe, component-driven UI
+Styling
+Tailwind CSS
+Rapid glassmorphism, dark mode styling
+Animations
+Framer Motion
+Cinematic panel transitions, typing effects
+UI Components
+Aceternity UI + 21st.dev
+Production-ready glassmorphism components
+Icons
+Lucide React
+Clean, consistent iconography
+External Integrations
+Component
+Technology
+Purpose
+DigiLocker
+OAuth 2.0 + Document Fetch API
+Auto-retrieve verified Aadhaar, PAN, bank documents
+Gemini Vision
+Google AI Studio API
+Document OCR, field extraction, visual understanding
+EPFO
+Public API (where available)
+UAN verification, bank account matching
+Deployment
+Layer
+Platform
+Frontend
+Vercel
+Backend
+Render / Railway
+Database
+Supabase PostgreSQL
+File Storage
+Cloudinary (document images)
+4. Expected Impact
+Quantitative Impact (Year 1 Projections)
+Metric
+Current State
+With NyayaSetu
+Improvement
+EPF claim rejection rate
+35%
+< 8%
+77% reduction
+Average processing time
+21 days
+7 days
+67% faster
+Citizen trips to office
+2.3 per claim
+0.4 per claim
+83% reduction
+Form correction cost
+₹500-2000
+₹0
+100% elimination
+Qualitative Impact by Stakeholder
+Daily Wage Workers: No more lost wages traveling to government offices
+Senior Citizens: No more standing in queues for rejected forms
+Rural Citizens: CSC operators use NyayaSetu to help villagers
+Government Offices: Reduced workload, faster processing, fewer repeat applications
+Startups/Insurers: B2B API for customer onboarding verification
+Alignment with National Initiatives
+Initiative
+How NyayaSetu Aligns
+Digital India
+Leverages DigiLocker, Aadhaar, India Stack
+Ease of Doing Business
+Reduces bureaucratic friction for citizens
+Jan Dhan Yojana
+Ensures bank documents are correct for financial inclusion
+Social Justice
+Democratizes access to error-free government services
+5. Project Roadmap
+Phase 1: Hackathon MVP (June 20-22, 2026)
+Goal: Working prototype with 3 features, 1 form type (EPF Form 19)
+Day 1: Backend — 3-agent debate engine, Gemini integration, document OCR
+Day 2: Frontend — Tribunal UI with glassmorphism, animations, DigiLocker OAuth
+Day 3: Integration — End-to-end flow, 3 demo cases, demo video
+Success Criteria: Upload EPF Form 19 → See 3-agent debate → Get verdict → Auto-fix via DigiLocker → Download perfect form
+Phase 2: Post-Hackathon Expansion (July-August 2026)
+Add 5 more government forms (PAN correction, passport renewal, ration card, driving license, income certificate)
+Integrate Bhashini API for Hindi + 5 regional languages
+Build WhatsApp bot for feature-phone users
+Partner with 10 CSC centers for pilot testing
+Phase 3: Scale & Monetization (September-December 2026)
+B2B API Gateway: White-label for banks, insurers, employers
+Government Partnership: Pitch to MeitY, NIC, and state e-governance departments
+Mobile App: Flutter app for Android/iOS
+Predictive Engine: "You're turning 60 — apply for Senior Citizen Pension"
+Phase 4: National Scale (2027)
+50+ government forms supported
+12 Indian languages
+400,000+ CSC centers integrated
+10 million+ documents processed
+6. Why We Will Win
+Innovation & Creativity (25%)
+First multi-agent AI tribunal for citizen-facing government services
+Adversarial AI architecture — agents argue, cross-verify, synthesize
+Cinematic courtroom metaphor — transforms boring document checking into dramatic justice
+Technical Implementation (25%)
+Real DigiLocker integration — not mocked, actual government API
+Gemini Vision OCR — handles handwritten, blurry, low-quality documents
+Auto-form-filling — corrupted document becomes perfect PDF
+Problem Solving Approach (20%)
+Root cause addressed: Pre-submission verification, not post-rejection help
+Human-centered: Designed for India's non-tech-savvy majority
+Systemic impact: Reduces burden on both citizens AND government offices
+User Experience & Design (15%)
+Dark tribunal aesthetic — glassmorphism, motion, cinematic storytelling
+60-second demo — judges see the full value in under a minute
+Zero learning curve — upload document, watch tribunal, get verdict
+Scalability & Impact (15%)
+JSON knowledge base — add new forms in hours, not weeks
+India Stack native — built on DigiLocker, Aadhaar, UPI
+Clear monetization — B2B API + government contracts + CSC partnerships
+7. Team Capabilities
+Our team brings together full-stack capability, AI/ML expertise, government API experience, and a shared mission to democratize access to justice for 1.4 billion Indians.
+Member
+Role
+Strength
+Member 1
+Frontend Lead
+React, Tailwind, Framer Motion, UI/UX design
+Member 2
+Backend Lead
+Python, FastAPI, PostgreSQL, API integrations
+Member 3
+AI/ML Engineer
+Gemini API, prompt engineering, OCR pipelines
+Member 4
+Full-Stack + DevOps
+React, Python, cloud deployment, DigiLocker
+Member 5
+Demo & Strategy
+Pitch prep, Q&A prep, documentation, backup plans
+Collective Strength: Full-stack development, AI/ML engineering, UI/UX design, cloud deployment, DigiLocker integration expertise, and strategic presentation skills.
+8. The Pitch
+30-Second Elevator Pitch
+“Every year, 3 crore Indians have their government claims rejected because of document errors they did not know existed. NyayaSetu is India's first AI Tribunal — three AI agents debate your documents in real-time, deliver a binding verdict, and auto-fix errors via DigiLocker before you ever submit. From 3 hours of confusion to 60 seconds of clarity. Built on India's digital infrastructure. Designed for Bharat's diversity. NyayaSetu — where AI argues so your claim does not.”
+60-Second Demo Flow
+Upload EPF Form 19 (photo of physical form) 
+Watch the Tribunal debate (3 agents, real-time) 
+See the verdict with confidence score 
+One-click DigiLocker auto-fix 
+Download perfect form + CSC QR code 
+9. UI Mockups & Architecture
+Tribunal User Interface Mockups
+Document Upload Screen
+The entry point features a cinematic dark interface with quick-select document type chips and a prominent upload area. Users can upload photos of physical forms or digital PDFs.
+Figure 1: Document Upload Screen — Dark glassmorphism UI with golden accents
+AI Tribunal Debate Screen
+The heart of NyayaSetu — three color-coded AI agents present their arguments in real-time. Citizens watch as their documents are debated by specialized AI advocates.
+Figure 2: AI Tribunal Debate — Three agents debate with color-coded arguments
+Final Verdict Screen
+The Settlement Judge delivers a clear verdict with confidence score, processing time estimate, and action buttons to download the perfect form or find the nearest CSC.
+Figure 3: Final Verdict Screen — Confidence score with approval status and QR code
+Auto-Remediation via DigiLocker
+One-click DigiLocker integration fetches missing documents automatically. The form regenerates with all corrections, transforming a rejected application into a perfect submission.
+Figure 4: DigiLocker Auto-Remediation — Missing documents fetched automatically
+Admin Dashboard
+A comprehensive analytics dashboard for monitoring tribunal performance, case volumes, approval rates, and agent activity in real-time.
+Figure 5: Admin Dashboard — Real-time analytics and case monitoring
+NyayaSetu vs Existing Solutions
+Figure 6: Competitive Comparison — NyayaSetu's unique advantages
+System Architecture
+NyayaSetu employs a modern three-tier architecture with clear separation between the React frontend, FastAPI backend with multi-agent AI orchestration, and external government API integrations.
+Figure 7: System Architecture — Three-tier design with AI agent orchestration
+NYAYASETU
+Justice. Delivered. Digitally.
+Bharat Academix CodeQuest 2026  |  Round 1 Submission
+© 2026 NyayaSetu Team. All rights reserved.
+Built with ♥ for 1.4 billion Indians

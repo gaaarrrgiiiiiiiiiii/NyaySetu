@@ -1,0 +1,79 @@
+{
+  "schema_version": "2.0",
+  "document_type_key": "scholarship",
+  "display_name": "Scholarship Application",
+  "description": "Educational scholarship or grant application form",
+  "authority": {
+    "name": "National Scholarship Portal (NSP) / State Scholarship Portal",
+    "website": "https://scholarships.gov.in/",
+    "api_endpoint": "https://scholarships.gov.in/api/v1/"
+  },
+  "required_documents": {
+    "mandatory": [
+      {
+        "doc_type": "income_certificate",
+        "label": "Income Certificate (from Tehsildar / Revenue Officer)",
+        "verification": "revenue_department_fetch",
+        "cross_check": "state_portal_link"
+      },
+      {
+        "doc_type": "previous_year_marksheet",
+        "label": "Previous Year Marksheet / Result",
+        "verification": "digilocker_fetch",
+        "cross_check": "university_database"
+      },
+      {
+        "doc_type": "current_year_admission_proof",
+        "label": "Current Year Admission / Fee Receipt",
+        "verification": "ocr_extract",
+        "cross_check": "institute_verification"
+      },
+      {
+        "doc_type": "aadhaar_card",
+        "label": "Aadhaar Card",
+        "verification": "digilocker_fetch",
+        "cross_check": "uidai_aadhaar_link"
+      },
+      {
+        "doc_type": "bank_account_details",
+        "label": "Bank Account Details (passbook or cancelled cheque)",
+        "verification": "ocr_extract",
+        "cross_check": "npci_bank_verify"
+      },
+      {
+        "doc_type": "passport_photo",
+        "label": "Recent Passport-size Photograph",
+        "verification": "image_analysis",
+        "cross_check": "none"
+      }
+    ],
+    "conditional": [
+      {
+        "doc_type": "caste_certificate",
+        "label": "Caste / Category Certificate",
+        "condition": "applying_under_reserved_category",
+        "source": "revenue_officer"
+      },
+      {
+        "doc_type": "bonafide_certificate",
+        "label": "Bonafide Certificate from Institution",
+        "condition": "institute_verification_required",
+        "source": "educational_institute"
+      }
+    ]
+  },
+  "processing_time": "30–90 days depending on scheme",
+  "submission": {
+    "modes": ["online"],
+    "online": {
+      "portal": "https://scholarships.gov.in/",
+      "auto_fill_supported": false
+    }
+  },
+  "tips": [
+    "Apply on National Scholarship Portal (scholarships.gov.in) for central schemes",
+    "Income certificate must be current (usually within 6 months)",
+    "Bank account should be in the student's name, not parents'",
+    "Renewal requires fresh academic documents each year"
+  ]
+}

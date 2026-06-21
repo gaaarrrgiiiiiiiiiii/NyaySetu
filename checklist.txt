@@ -1,0 +1,139 @@
+NyayaSetu — Development Verification Checklist & Implementation Plan
+
+How to use this document: Go through Phase 1 first and check off only what's actually working in your repo/demo right now — not what's planned. Be honest here; this is what you'll be asked to demo live in the next round. Phase 2 and 3 items are NOT built yet by definition (they're future roadmap) — use those sections as your build backlog, prioritized in order.
+
+
+PHASE 1 — Hackathon MVP: Current State Verification
+
+A. 3-Agent AI Tribunal (Core Logic)
+
+
+ Advocate agent: prompt defined, takes claim documents as input, outputs supporting arguments
+ Auditor agent: prompt defined, flags missing docs / signature mismatches / invalid nominees
+ Judge agent: prompt defined, synthesizes Advocate + Auditor output into a verdict
+ Multi-agent orchestration: agents run in sequence/parallel via code (not just three separate prompts you ran manually)
+ Gemini 2.5 Flash API actually wired in (not hardcoded mock responses)
+ Verdict output renders one of: APPROVED / NEEDS CORRECTION / REJECTED
+ "Fix-it plan" — Judge's corrective steps are structured output (not freeform text dump)
+
+
+B. Digital Estate Radar (Asset Discovery)
+
+
+ Mock Account Aggregator dataset exists (2–3 sample assets: bank, EPF, LIC as claimed)
+ Mock AA data is actually queried/displayed in the UI flow (not just a JSON file sitting unused)
+ DigiLocker login — is this a real OAuth flow or a UI mockup with no backend?
+ PAN verification step — real validation logic or placeholder?
+ Asset graph — is it a static image, or does it render dynamically from data?
+
+
+C. Zero-Trust Privacy Engine
+
+
+ WASM module compiled and actually running in-browser (not a diagram of the idea)
+ Redaction logic demonstrably masks Aadhaar/PAN fields before any network call
+ You can show — via browser devtools/network tab — that only redacted data leaves the client
+ Sensitive upload → redaction → masked output flow works end-to-end in the demo
+
+
+D. Frontend
+
+
+ Next.js app scaffolded and running
+ Aceternity UI components integrated (or are slides showing target UI, not built UI?)
+ Framer Motion animations implemented
+ "Courtroom" interface — claim submission → live agent debate visualization → verdict screen, connected end-to-end
+ Static asset-graph visual renders on the frontend
+
+
+E. Backend
+
+
+ FastAPI server running, exposes endpoints for: claim submission, agent orchestration, verdict retrieval
+ Async orchestration of the 3-agent debate (real async/await, not sequential blocking calls dressed up as "async")
+ Backend ↔ Frontend integration tested (not built and tested in isolation)
+
+
+F. Integration Sanity Check
+
+
+ Can you run one full demo path right now, live, with no manual data-faking mid-demo: submit a claim → see agents debate → get a verdict → see redacted PII?
+ If no — that gap is your real Phase 1 backlog, regardless of what the roadmap slide says
+
+
+
+PHASE 2 — Pilot (0–6 Months): New Features to Build
+
+Identity & Asset Discovery
+
+
+ Live DigiLocker integration (real OAuth + API, replacing the mock login)
+ Sahamati Account Aggregator sandbox partnership — apply for AA Financial Information User (FIU) access
+ Real-time AA data pulls across multiple institutions (replacing 2–3 asset mock)
+ Death certificate + legal heir certificate verification against real government data sources
+
+
+AI / RAG Layer
+
+
+ Vector DB setup (Pinecone or Weaviate) — pick one, current deck lists both as options
+ RAG ingestion pipeline: Indian inheritance law texts + EPFO circulars, chunked and embedded
+ Retrieval-augmented prompts wired into Advocate/Auditor/Judge (replacing static prompt knowledge)
+ Evaluation set: test claims with known correct verdicts, to measure Tribunal accuracy before pilot
+
+
+Data Layer
+
+
+ Neo4j graph DB — real schema design (family tree nodes, asset nodes, relationship edges)
+ Migration from static/demo graph to live, queryable graph per user
+ Data retention & deletion policy for the graph (legal requirement once real PII-adjacent data is stored)
+
+
+Security & Compliance
+
+
+ Production-hardened WASM redaction — full PII field coverage, not just Aadhaar/PAN demo fields
+ DPDP Act (Digital Personal Data Protection Act) compliance review
+ Audit logging for every claim decision (required for "explainability, not a black box" claim to hold up under scrutiny)
+
+
+Platform
+
+
+ User authentication & session management
+ Claim correction workflow — UI for user to act on the Judge's fix-it plan and resubmit
+ Basic admin/ops dashboard to monitor claim volume and Tribunal verdict distribution
+
+
+
+PHASE 3 — Scale (6–18 Months): New Features to Build
+
+
+ Neo4j performance tuning / sharding for population-scale graph queries
+ Formal partnership agreements: EPFO, state governments, insurers (data-sharing MOUs)
+ Multi-language support (i18n architecture, not just translated strings — agent prompts need to reason in-language too)
+ SLA monitoring + uptime infrastructure for B2B/Govt reliability requirements
+ Institutional-facing analytics dashboard (for banks/insurers/EPFO to track claim throughput)
+ Regulatory certification / AA FIU production approval (sandbox → production graduation)
+ Load testing for national-scale concurrent claim submissions
+
+
+
+Cross-Cutting: Architecture Verification (Run Once, Before Demo Day)
+
+
+ Frontend → Backend: claim submission actually reaches FastAPI (check network tab, not just UI state)
+ Backend → AI Layer: Gemini calls succeed and return real, non-cached responses for varied inputs
+ Backend → Data Layer: Neo4j (or mock equivalent) returns asset data tied to the correct submitted identity
+ Security boundary: redacted-only data crosses the WASM → Cloud boundary, verified by inspection, not assumption
+
+
+
+Priority Order If Time-Constrained Before Next Round
+
+
+Get the end-to-end demo path (Phase 1, Section F) airtight — this is what judges will actually watch
+Fix any Phase 1 item you checked "no" on that's visible in the live demo
+Have a one-line answer ready for the Sahamati AA / DigiLocker regulatory dependency (flagged earlier as a feasibility risk)
+Everything else in Phase 2/3 stays as roadmap narrative — don't over-promise what's "in progress" if it isn't

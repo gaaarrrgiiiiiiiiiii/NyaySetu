@@ -1,0 +1,465 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+/* ── NyayaSetu Design Tokens: "Dark Tribunal Aesthetic" ─────────────────── */
+:root {
+  /* Core palette */
+  --color-bg:           #0A0A0F;
+  --color-bg-elevated:  #0F0F18;
+  --color-surface:      rgba(255, 255, 255, 0.04);
+  --color-surface-2:    rgba(255, 255, 255, 0.07);
+  --color-border:       rgba(255, 255, 255, 0.08);
+  --color-border-bright:rgba(255, 255, 255, 0.15);
+
+  /* Agent Colors */
+  --color-advocate:     #10B981;   /* Emerald — approval, trust */
+  --color-auditor:      #EF4444;   /* Crimson — danger, rejection */
+  --color-judge:        #F59E0B;   /* Gold — authority, verdict */
+  --color-digilocker:   #3B82F6;   /* Electric Blue — tech, digital */
+
+  /* Agent Glows */
+  --glow-advocate:      rgba(16, 185, 129, 0.25);
+  --glow-auditor:       rgba(239, 68, 68, 0.25);
+  --glow-judge:         rgba(245, 158, 11, 0.30);
+  --glow-digilocker:    rgba(59, 130, 246, 0.25);
+
+  /* Verdict Colors */
+  --color-approved:     #10B981;
+  --color-correction:   #F59E0B;
+  --color-rejected:     #EF4444;
+
+  /* Typography */
+  --color-text:         #FFFFFF;
+  --color-text-muted:   rgba(255, 255, 255, 0.55);
+  --color-text-dim:     rgba(255, 255, 255, 0.30);
+
+  /* Accents — saffron/white/green aurora (India atmospheric) */
+  --aurora-saffron:     rgba(255, 153, 51, 0.04);
+  --aurora-white:       rgba(255, 255, 255, 0.02);
+  --aurora-green:       rgba(19, 136, 8, 0.03);
+
+  /* Radius */
+  --radius-sm:  8px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --radius-xl:  24px;
+
+  /* Shadows */
+  --shadow-card:     0 4px 32px rgba(0, 0, 0, 0.5);
+  --shadow-elevated: 0 8px 48px rgba(0, 0, 0, 0.6);
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+/* ── Keyframe Animations ─────────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInBottom {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes verdictBloom {
+  0%   { opacity: 0; transform: scale(0.75); filter: blur(8px); }
+  60%  { transform: scale(1.04); filter: blur(0px); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+@keyframes pulseBorder {
+  0%, 100% { box-shadow: 0 0 0 0 currentColor; }
+  50%       { box-shadow: 0 0 12px 2px currentColor; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px var(--agent-glow, rgba(255,255,255,0.1)); }
+  50%       { box-shadow: 0 0 40px var(--agent-glow, rgba(255,255,255,0.2)); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes documentFlyIn {
+  from { opacity: 0; transform: translateY(-20px) scale(0.9); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes tracingBeam {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+@keyframes auroraShift {
+  0%   { transform: translate(-5%, -5%) rotate(0deg); }
+  33%  { transform: translate(3%, 8%) rotate(120deg); }
+  66%  { transform: translate(-8%, 3%) rotate(240deg); }
+  100% { transform: translate(-5%, -5%) rotate(360deg); }
+}
+
+@keyframes advocateEnter {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes auditorEnter {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes judgeEnter {
+  from { opacity: 0; transform: translateY(30px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Animation Utility Classes ──────────────────────────────────────────── */
+.animate-fade-in-up    { animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-fade-in       { animation: fadeIn 0.5s ease both; }
+.animate-slide-left    { animation: slideInLeft 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-slide-right   { animation: slideInRight 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-slide-bottom  { animation: slideInBottom 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-scale-in      { animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-verdict-bloom { animation: verdictBloom 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-shake         { animation: shake 0.4s ease; }
+.animate-spin          { animation: spin 1s linear infinite; }
+.animate-pulse         { animation: pulse 1.5s ease-in-out infinite; }
+.animate-float         { animation: float 4s ease-in-out infinite; }
+.animate-glow          { animation: glowPulse 2s ease-in-out infinite; }
+.animate-advocate      { animation: advocateEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-auditor       { animation: auditorEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-judge         { animation: judgeEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-doc-fly-in    { animation: documentFlyIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+.stagger-1 { animation-delay: 0.08s; }
+.stagger-2 { animation-delay: 0.16s; }
+.stagger-3 { animation-delay: 0.24s; }
+.stagger-4 { animation-delay: 0.32s; }
+.stagger-5 { animation-delay: 0.40s; }
+.stagger-6 { animation-delay: 0.48s; }
+.stagger-7 { animation-delay: 0.56s; }
+
+/* ── Cursor blink (typewriter) ──────────────────────────────────────────── */
+.typewriter-cursor::after {
+  content: '|';
+  animation: cursorBlink 0.8s step-end infinite;
+  color: inherit;
+  opacity: 0.8;
+}
+
+/* ── Typography ─────────────────────────────────────────────────────────── */
+.font-serif    { font-family: 'Playfair Display', Georgia, serif; }
+.font-display  { font-family: 'Inter', sans-serif; font-weight: 900; letter-spacing: -0.04em; }
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, #F59E0B, #FCD34D, #F59E0B);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-emerald {
+  background: linear-gradient(135deg, #10B981, #6EE7B7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-crimson {
+  background: linear-gradient(135deg, #EF4444, #FCA5A5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-white {
+  background: linear-gradient(135deg, #FFFFFF, rgba(255,255,255,0.65));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glassmorphism ──────────────────────────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+/* ── Agent Glass Panels (color-tinted) ──────────────────────────────────── */
+.agent-panel {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.3s ease;
+}
+
+.agent-panel--advocate {
+  background: rgba(16, 185, 129, 0.06);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+.agent-panel--advocate:hover {
+  box-shadow: 0 0 40px rgba(16, 185, 129, 0.15), var(--shadow-card);
+}
+
+.agent-panel--auditor {
+  background: rgba(239, 68, 68, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+.agent-panel--auditor:hover {
+  box-shadow: 0 0 40px rgba(239, 68, 68, 0.15), var(--shadow-card);
+}
+
+.agent-panel--judge {
+  background: rgba(245, 158, 11, 0.06);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+.agent-panel--judge:hover {
+  box-shadow: 0 0 40px rgba(245, 158, 11, 0.20), var(--shadow-card);
+}
+
+/* ── Verdict Banner ─────────────────────────────────────────────────────── */
+.verdict-approved  { background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35); }
+.verdict-correction{ background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.35); }
+.verdict-rejected  { background: rgba(239, 68, 68, 0.08);  border: 1px solid rgba(239, 68, 68, 0.35); }
+
+/* ── Glow utilities ─────────────────────────────────────────────────────── */
+.glow-advocate { box-shadow: 0 0 30px rgba(16, 185, 129, 0.3); }
+.glow-auditor  { box-shadow: 0 0 30px rgba(239, 68, 68, 0.3); }
+.glow-judge    { box-shadow: 0 0 30px rgba(245, 158, 11, 0.35); }
+
+/* ── Upload zone ────────────────────────────────────────────────────────── */
+.upload-zone {
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-xl);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.02);
+}
+.upload-zone:hover,
+.upload-zone.drag-over {
+  border-color: rgba(245, 158, 11, 0.5);
+  background: rgba(245, 158, 11, 0.04);
+  box-shadow: 0 0 40px rgba(245, 158, 11, 0.08);
+  transform: scale(1.005);
+}
+.upload-zone.drag-over { transform: scale(1.01); }
+.upload-zone.invalid {
+  border-color: var(--color-auditor);
+  animation: shake 0.4s ease;
+}
+
+/* ── Tracing beam scan progress ─────────────────────────────────────────── */
+.tracing-beam {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #F59E0B, #10B981, transparent);
+  animation: tracingBeam 2s ease-in-out;
+  border-radius: 1px;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+}
+
+/* ── Shimmer ─────────────────────────────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.03) 25%,
+    rgba(255,255,255,0.07) 50%,
+    rgba(255,255,255,0.03) 75%
+  );
+  background-size: 200% auto;
+  animation: shimmer 1.5s linear infinite;
+}
+
+/* ── Confidence bar ─────────────────────────────────────────────────────── */
+.confidence-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+.confidence-bar__fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Objection badge ─────────────────────────────────────────────────────── */
+.severity-critical { background: rgba(239,68,68,0.15);  color: #FCA5A5; border: 1px solid rgba(239,68,68,0.30); }
+.severity-warning  { background: rgba(245,158,11,0.15); color: #FCD34D; border: 1px solid rgba(245,158,11,0.30); }
+.severity-info     { background: rgba(59,130,246,0.15); color: #93C5FD; border: 1px solid rgba(59,130,246,0.30); }
+
+/* ── Pill badge ──────────────────────────────────────────────────────────── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ── Live dot (pulsing red indicator) ───────────────────────────────────── */
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #EF4444;
+  box-shadow: 0 0 0 0 rgba(239,68,68,0.4);
+  animation: pulseBorder 1.5s ease-out infinite;
+}
+
+/* ── Aurora background ───────────────────────────────────────────────────── */
+.aurora {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.aurora::before {
+  content: '';
+  position: absolute;
+  width: 80vw;
+  height: 80vw;
+  top: -30%;
+  left: -20%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--aurora-saffron) 0%, transparent 65%);
+  animation: auroraShift 25s linear infinite;
+}
+.aurora::after {
+  content: '';
+  position: absolute;
+  width: 70vw;
+  height: 70vw;
+  bottom: -30%;
+  right: -20%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--aurora-green) 0%, transparent 65%);
+  animation: auroraShift 30s linear infinite reverse;
+}
+
+/* ── Button styles ───────────────────────────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+  color: #0A0A0F;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.25);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(245, 158, 11, 0.4);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost {
+  background: rgba(255,255,255,0.05);
+  color: var(--color-text-muted);
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.08);
+  color: var(--color-text);
+  border-color: rgba(255,255,255,0.18);
+}
+
+.btn-digilocker {
+  background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(59,130,246,0.08));
+  color: #93C5FD;
+  font-weight: 700;
+  border: 1px solid rgba(59,130,246,0.35);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-digilocker:hover {
+  background: rgba(59,130,246,0.20);
+  box-shadow: 0 0 24px rgba(59,130,246,0.2);
+  transform: translateY(-2px);
+}
